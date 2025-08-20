@@ -93,15 +93,19 @@ export default function PhotoGalleryModal({
         <DialogContent className="max-w-7xl max-h-[95vh] p-0 bg-black border-0">
           <DialogTitle className="hidden">Elite Taxi Foto Galerisi</DialogTitle>
           <div className="relative w-full h-[95vh]">
-            {/* Header Controls */}
-            <div className="absolute top-4 left-4 z-50 flex gap-2">
+            {/* Header Controls - mobile safe-area aware */}
+            <div
+              className="absolute left-4 z-50 flex gap-2 pointer-events-auto"
+              style={{ top: 'max(env(safe-area-inset-top), 1rem)' }}
+            >
               <Button
                 variant="ghost"
                 size="icon"
-                className="bg-black/50 hover:bg-black/70 text-white rounded-full"
+                className="bg-white/95 hover:bg-white text-black rounded-full shadow-md"
                 onClick={onClose}
+                aria-label="Close"
               >
-                <X className="h-6 w-6" />
+                <X className="h-7 w-7" />
               </Button>
             </div>
 
